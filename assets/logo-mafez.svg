@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Mafez SpA Isotopo">
+  <rect width="64" height="64" rx="12" fill="#122620"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="9" stroke="#B56E38" stroke-opacity="0.45" stroke-width="1"/>
+  <!-- Architectural M formed by ascending financial columns & precision diagonal -->
+  <path d="M16 46V20.5L27.5 34.5L32 29L36.5 34.5L48 20.5V46" stroke="#F7F5F0" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M32 17V29" stroke="#B56E38" stroke-width="2.5" stroke-linecap="square"/>
+  <line x1="13" y1="46.5" x2="51" y2="46.5" stroke="#B56E38" stroke-width="1.75"/>
+</svg>
