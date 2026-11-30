@@ -1,5 +1,5 @@
 -- ============================================================================
--- MAFEZ SpA (RUT 78.027.157-4) — Esquema Base de Datos Supabase
+-- MAFEZ Spa (RUT 78.027.157-4) — Esquema Base de Datos Supabase
 -- Ejecuta este script en Supabase -> SQL Editor -> New Query -> Run
 -- ============================================================================
 
@@ -43,3 +43,4 @@ create policy "Lectura exclusiva administracion Mafez"
   for select
   to authenticated
   using (true);
+

@@ -1,6 +1,6 @@
-# Mafez SpA — Asesorías Financieras Contables
+# Mafez Spa — Asesorías Financieras Contables
 
-Sitio web corporativo oficial de **Mafez SpA** (RUT `78.027.157-4`), liderada por su Socio Director **Felipe Rivas Poblete**.
+Sitio web corporativo oficial de **Mafez Spa** (RUT `78.027.157-4`), liderada por su Socio Director **Felipe Rivas Poblete**.
 
 ## Características principales
 - **Áreas de Práctica:** Contabilidad Corporativa (IFRS PyME), Estrategia Tributaria SII (14 A, 14 D3, 14 D8), Dirección Financiera / CFO Externo y Gestión Laboral (Previred + LRE).
@@ -17,3 +17,4 @@ Sitio web corporativo oficial de **Mafez SpA** (RUT `78.027.157-4`), liderada po
 npm start
 # Abre http://localhost:4173
 ```
+

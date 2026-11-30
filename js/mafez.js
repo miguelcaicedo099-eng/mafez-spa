@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MAFEZ SpA — Interactividad, Simuladores Financieros y Formulario Ejecutivo
+   MAFEZ Spa — Interactividad, Simuladores Financieros y Formulario Ejecutivo
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -464,7 +464,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const folio = `MFZ-2026-${String(Math.floor(1000 + Math.random() * 9000))}`;
       const summaryBlock = [
         `FOLIO ATENCIÓN : ${folio}`,
-        `FIRMA ASESORA  : Mafez SpA · RUT 78.027.157-4`,
+        `FIRMA ASESORA  : Mafez Spa · RUT 78.027.157-4`,
         `SOCIO DIRECTOR : Felipe Rivas Poblete`,
         `EMPRESA CLIENTE: ${companyVal}`,
         `CONTACTO       : ${nameVal}`,
@@ -477,14 +477,14 @@ document.addEventListener('DOMContentLoaded', () => {
       confirmCompany.textContent = companyVal;
       confirmSummary.textContent = summaryBlock;
 
-      const subject = encodeURIComponent(`Diagnóstico Mafez SpA — ${companyVal} (${folio})`);
+      const subject = encodeURIComponent(`Diagnóstico Mafez Spa — ${companyVal} (${folio})`);
       const body = encodeURIComponent(
-        `Estimado Felipe Rivas Poblete (Mafez SpA),\n\nSolicito coordinar un diagnóstico inicial con los siguientes datos:\n\n${summaryBlock}\n\nSaludos cordiales,\n${nameVal}`
+        `Estimado Felipe Rivas Poblete (Mafez Spa),\n\nSolicito coordinar un diagnóstico inicial con los siguientes datos:\n\n${summaryBlock}\n\nSaludos cordiales,\n${nameVal}`
       );
       mailtoActionBtn.href = `mailto:frivas@mafez.cl?subject=${subject}&body=${body}`;
 
       const waText = encodeURIComponent(
-        `Hola Felipe Rivas (Mafez SpA), solicito agendar diagnóstico inicial:\n*Empresa:* ${companyVal}\n*Contacto:* ${nameVal}\n*Interés:* ${planVal}\n*Folio:* ${folio}`
+        `Hola Felipe Rivas (Mafez Spa), solicito agendar diagnóstico inicial:\n*Empresa:* ${companyVal}\n*Contacto:* ${nameVal}\n*Interés:* ${planVal}\n*Folio:* ${folio}`
       );
       whatsappActionBtn.href = `https://wa.me/56939460601?text=${waText}`;
 
@@ -509,7 +509,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (data && data.stored && statusBadge) {
-            statusBadge.textContent = 'SOLICITUD GUARDADA EN NUBE · MAFEZ SpA';
+            statusBadge.textContent = 'SOLICITUD GUARDADA EN NUBE · MAFEZ Spa';
           }
         })
         .catch(() => {

@@ -1,0 +1,210 @@
+/* ==========================================================================
+   MAFEZ Spa — Animaciones sobrias de estilo ejecutivo (capa aislada)
+
+   CÓMO DESACTIVAR TODO:  borra de index.html (a) el <script> inline con
+   "mafez-anim", (b) el <link> a este archivo y (c) <script src="js/mafez-animations.js">.
+   El sitio queda exactamente como antes (no se modificó ningún otro archivo).
+
+   CÓMO AJUSTAR: cambia solo las variables de la sección 1.
+
+   REGLAS DE SEGURIDAD:
+   - Todo está bajo html.mafez-anim (clase puesta por el script del <head>).
+   - Solo se animan `transform` y `opacity` -> no cambia el layout ni genera desbordes.
+   - Las animaciones de carga usan `backwards`: si no corren, el elemento ya está visible.
+   - El estado oculto (opacity:0) solo existe en elementos con .mafez-anim-reveal, clase que
+     agrega el JS únicamente a bloques que están bajo la pantalla y que se retira al animarse.
+   ========================================================================== */
+
+/* ---------- 1. Variables centrales (duraciones, retrasos, curva) ---------- */
+:root {
+  --mafez-anim-dur-enter: 560ms;   /* entrada de bloques (450–600 ms recomendado) */
+  --mafez-anim-dur-fast: 220ms;    /* hover y microinteracciones */
+  --mafez-anim-ease: cubic-bezier(0.22, 0.61, 0.36, 1); /* ease-out suave */
+  --mafez-anim-shift: 12px;        /* desplazamiento vertical de entrada (10–14 px) */
+  --mafez-anim-delay-base: 80ms;   /* retraso inicial de la portada */
+  --mafez-anim-step: 90ms;         /* escalón entre elementos consecutivos */
+  --mafez-anim-lift: -3px;         /* elevación en hover de tarjetas */
+}
+
+/* ---------- 2. Keyframes (prefijados y aislados) ---------- */
+@keyframes mafez-anim-rise {
+  from { opacity: 0; transform: translate3d(0, var(--mafez-anim-shift), 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes mafez-anim-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes mafez-anim-swap {
+  from { opacity: 0.35; transform: translate3d(0, 6px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes mafez-anim-flash {
+  from { opacity: 0.4; }
+  to   { opacity: 1; }
+}
+
+@keyframes mafez-anim-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.55; transform: scale(0.82); }
+}
+
+/* ---------- 3. Portada: entrada escalonada al cargar (solo CSS) ---------- */
+/* Índice de escalón por elemento (--mafez-anim-i). Delay = base + i * step */
+html.mafez-anim .hero__content > .eyebrow      { --mafez-anim-i: 0; }
+html.mafez-anim .hero__content > .hero__title  { --mafez-anim-i: 1; }
+html.mafez-anim .hero__content > .hero__lead   { --mafez-anim-i: 2; }
+html.mafez-anim .hero__content > .hero__actions { --mafez-anim-i: 3; }
+html.mafez-anim .hero__metrics .metric-item:nth-child(1) { --mafez-anim-i: 4; }
+html.mafez-anim .hero__metrics .metric-item:nth-child(2) { --mafez-anim-i: 5; }
+html.mafez-anim .hero__metrics .metric-item:nth-child(3) { --mafez-anim-i: 6; }
+html.mafez-anim .hero__image                   { --mafez-anim-i: 2; }
+html.mafez-anim .ledger-float                  { --mafez-anim-i: 4; }
+
+html.mafez-anim .hero__content > .eyebrow,
+html.mafez-anim .hero__content > .hero__title,
+html.mafez-anim .hero__content > .hero__lead,
+html.mafez-anim .hero__content > .hero__actions,
+html.mafez-anim .hero__metrics .metric-item,
+html.mafez-anim .hero__image,
+html.mafez-anim .ledger-float {
+  animation: mafez-anim-rise var(--mafez-anim-dur-enter) var(--mafez-anim-ease)
+    calc(var(--mafez-anim-delay-base) + var(--mafez-anim-i, 0) * var(--mafez-anim-step)) backwards;
+}
+
+/* Punto de estado: pulso muy sutil y continuo */
+html.mafez-anim .status-dot {
+  animation: mafez-anim-pulse 2.6s ease-in-out infinite;
+}
+
+/* ---------- 4. Scroll: bloques bajo la pantalla (los activa el JS) ---------- */
+html.mafez-anim .mafez-anim-reveal:not(.mafez-anim-in) {
+  opacity: 0;
+}
+
+html.mafez-anim .mafez-anim-in {
+  animation: mafez-anim-rise var(--mafez-anim-dur-enter) var(--mafez-anim-ease)
+    calc(var(--mafez-anim-i, 0) * var(--mafez-anim-step)) backwards;
+}
+
+/* ---------- 5. Cambios de estado (sin tocar la lógica existente) ---------- */
+/* Cambio de herramienta (cotizador / calculadora F29): al pasar de hidden a visible se reinicia */
+html.mafez-anim .simulator-panel:not([hidden]) {
+  animation: mafez-anim-fade var(--mafez-anim-dur-enter) var(--mafez-anim-ease) backwards;
+}
+
+/* Confirmación del formulario, aviso de simulación y mensaje de error */
+html.mafez-anim .form-success:not([hidden]),
+html.mafez-anim .prefill-notice:not([hidden]),
+html.mafez-anim .form-error:not([hidden]) {
+  animation: mafez-anim-rise var(--mafez-anim-dur-enter) var(--mafez-anim-ease) backwards;
+}
+
+/* Respuesta de cada pregunta frecuente al abrirse */
+html.mafez-anim .faq-item[open] .faq-item__answer {
+  animation: mafez-anim-fade var(--mafez-anim-dur-enter) var(--mafez-anim-ease) backwards;
+}
+
+/* Menú móvil al abrirse */
+html.mafez-anim .primary-nav.is-open {
+  animation: mafez-anim-fade var(--mafez-anim-dur-fast) var(--mafez-anim-ease) backwards;
+}
+
+/* Clases que el JS agrega un instante para reiniciar la animación */
+html.mafez-anim .mafez-anim-swap  { animation: mafez-anim-swap var(--mafez-anim-dur-fast) var(--mafez-anim-ease) backwards; }
+html.mafez-anim .mafez-anim-flash { animation: mafez-anim-flash var(--mafez-anim-dur-fast) var(--mafez-anim-ease) backwards; }
+
+/* ---------- 6. Hover y foco (solo transform / color / borde, sin mover el layout) ---------- */
+html.mafez-anim .btn {
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease,
+    box-shadow 0.18s ease, transform var(--mafez-anim-dur-fast) var(--mafez-anim-ease);
+}
+
+html.mafez-anim .btn:hover { transform: translateY(-1px); }
+html.mafez-anim .btn:hover:active { transform: translateY(1px); }
+
+html.mafez-anim .plan-card {
+  transition: transform var(--mafez-anim-dur-fast) var(--mafez-anim-ease),
+    border-color var(--mafez-anim-dur-fast) ease;
+}
+
+html.mafez-anim .plan-card:hover {
+  transform: translateY(var(--mafez-anim-lift));
+  border-color: var(--accent);
+}
+
+html.mafez-anim .cycle-tab {
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease,
+    transform var(--mafez-anim-dur-fast) var(--mafez-anim-ease);
+}
+
+html.mafez-anim .cycle-tab:hover { transform: translateY(-2px); }
+
+html.mafez-anim .hero__image {
+  transition: transform var(--mafez-anim-dur-fast) var(--mafez-anim-ease),
+    border-color var(--mafez-anim-dur-fast) ease;
+}
+
+html.mafez-anim .hero__image:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+html.mafez-anim .trust-strip__list li {
+  transition: transform var(--mafez-anim-dur-fast) var(--mafez-anim-ease),
+    border-color var(--mafez-anim-dur-fast) ease;
+}
+
+html.mafez-anim .trust-strip__list li:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+/* Filas del reporte: resaltado con box-shadow (no altera tamaño ni posición) */
+html.mafez-anim .ledger-float__row {
+  border-radius: 6px;
+  transition: background-color var(--mafez-anim-dur-fast) ease, box-shadow var(--mafez-anim-dur-fast) ease;
+}
+
+html.mafez-anim .ledger-float__row:hover {
+  background-color: rgba(79, 227, 160, 0.10);
+  box-shadow: 0 0 0 4px rgba(79, 227, 160, 0.10);
+}
+
+/* Áreas de práctica */
+html.mafez-anim .practice-row__title {
+  transition: color var(--mafez-anim-dur-fast) ease;
+}
+
+html.mafez-anim .practice-row__index {
+  transition: transform var(--mafez-anim-dur-fast) var(--mafez-anim-ease);
+}
+
+html.mafez-anim .practice-row:hover .practice-row__title { color: var(--accent-strong); }
+html.mafez-anim .practice-row:hover .practice-row__index { transform: translateX(3px); }
+
+/* ---------- 7. Accesibilidad: movimiento reducido => todo visible y estático ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.mafez-anim *,
+  html.mafez-anim *::before,
+  html.mafez-anim *::after {
+    animation: none !important;
+  }
+
+  html.mafez-anim .mafez-anim-reveal,
+  html.mafez-anim .mafez-anim-reveal:not(.mafez-anim-in) {
+    opacity: 1 !important;
+  }
+
+  html.mafez-anim .btn:hover,
+  html.mafez-anim .plan-card:hover,
+  html.mafez-anim .cycle-tab:hover,
+  html.mafez-anim .hero__image:hover,
+  html.mafez-anim .trust-strip__list li:hover,
+  html.mafez-anim .practice-row:hover .practice-row__index {
+    transform: none !important;
+  }
+}

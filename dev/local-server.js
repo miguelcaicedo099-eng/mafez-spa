@@ -59,6 +59,6 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Mafez SpA servidor local activo en http://localhost:${PORT}`);
+  console.log(`Mafez Spa servidor local activo en http://localhost:${PORT}`);
 });
 

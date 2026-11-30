@@ -1,5 +1,5 @@
 /**
- * Mafez SpA — Vercel Serverless Function (/api/diagnostico)
+ * Mafez Spa — Vercel Serverless Function (/api/diagnostico)
  * Registra solicitudes de diagnóstico directamente en Supabase (PostgreSQL REST API).
  */
 
@@ -86,3 +86,4 @@ module.exports = async function handler(req, res) {
     res.end(JSON.stringify({ ok: true, stored: false }));
   }
 };
+

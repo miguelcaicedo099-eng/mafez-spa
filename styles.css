@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MAFEZ SpA — Sistema de diseño "Terminal Financiera" (oscuro, futurista, alta legibilidad)
+   MAFEZ Spa — Sistema de diseño "Terminal Financiera" (oscuro, futurista, alta legibilidad)
 
    CÓMO CAMBIAR EL ESTILO:
    - Todo el color y la forma salen de las variables de la sección 1 (:root).
@@ -65,7 +65,7 @@
 
   --container-max: 1200px;
   --gutter: clamp(1rem, 4vw, 2rem);
-  --header-h: 84px;
+  --header-h: 96px;
 }
 
 /* ---------- 2. Base ---------- */
@@ -376,10 +376,10 @@ header[id] {
 
 /* ---------- 6. Barra superior y cabecera ---------- */
 .ledger-topbar {
-  background: #040a07;
+  background: #0a2417;
   color: var(--text-2);
   font-size: var(--fs-micro);
-  border-bottom: 1px solid var(--line-soft);
+  border-bottom: 1px solid rgba(79, 227, 160, 0.28);
 }
 
 .ledger-topbar__inner {
@@ -437,18 +437,21 @@ header[id] {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(7, 17, 13, 0.92);
+  background-color: #eff7f3;
+  background-image: linear-gradient(180deg, rgba(247, 252, 249, 0.98) 0%, rgba(232, 243, 237, 0.96) 100%);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--accent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.30);
 }
 
 .site-header__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.5rem;
   min-height: var(--header-h);
+  padding-block: 0.45rem;
 }
 
 .brand {
@@ -458,7 +461,7 @@ header[id] {
 }
 
 .brand__official-logo {
-  height: 68px; /* tamaño mínimo para que "Asesorías Financieras Contables" siga legible */
+  height: 82px;
   width: auto;
   display: block;
 }
@@ -470,13 +473,13 @@ header[id] {
 .primary-nav {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.85rem;
 }
 
 .primary-nav__list {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.6rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -485,10 +488,10 @@ header[id] {
 .primary-nav__link {
   position: relative;
   display: inline-block;
-  padding-block: 0.4rem;
-  font-size: var(--fs-small);
-  font-weight: 600;
-  color: var(--text-2);
+  padding-block: 0.45rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #0b2d1c;
   transition: color 0.15s ease;
 }
 
@@ -499,18 +502,30 @@ header[id] {
   bottom: 0;
   width: 0;
   height: 2px;
-  background: var(--accent);
+  background: #0d6e41;
   transition: width 0.2s ease;
 }
 
 .primary-nav__link:hover,
 .primary-nav__link:focus-visible {
-  color: #fff;
+  color: #095c33;
 }
 
 .primary-nav__link:hover::after,
 .primary-nav__link:focus-visible::after {
   width: 100%;
+}
+
+.primary-nav__cta {
+  background: #0d4a28;
+  color: #ffffff;
+  border-color: #0d4a28;
+}
+
+.primary-nav__cta:hover {
+  background: #126337;
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(13, 74, 40, 0.35), 0 8px 20px rgba(13, 74, 40, 0.25);
 }
 
 .nav-toggle {
@@ -522,20 +537,21 @@ header[id] {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: var(--panel-raised);
-  border: 1px solid var(--line-strong);
+  background: rgba(13, 74, 40, 0.08);
+  border: 1.5px solid #0d4a28;
   border-radius: var(--r-sm);
   cursor: pointer;
 }
 
 .nav-toggle:hover {
-  border-color: var(--accent);
+  background: rgba(13, 74, 40, 0.15);
+  border-color: #095c33;
 }
 
 .nav-toggle__bar {
   width: 20px;
   height: 2px;
-  background: var(--text);
+  background: #0d4a28;
 }
 
 /* ---------- 7. Layout general de secciones ---------- */
@@ -1846,6 +1862,15 @@ a.channel-item__value:hover {
   min-width: 0;
 }
 
+.site-footer__brand .brand {
+  padding: 0.7rem 1.25rem;
+  background-color: #eff7f3;
+  background-image: linear-gradient(135deg, #f6fbf8 0%, #e3f2ea 100%);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
 .site-footer__desc {
   max-width: 40ch;
   margin: 1rem 0 0;
@@ -1941,6 +1966,10 @@ a.channel-item__value:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .brand__official-logo {
+    height: 74px;
+  }
+
   .primary-nav__list {
     gap: 1.1rem;
   }
@@ -1948,7 +1977,7 @@ a.channel-item__value:hover {
 
 @media (max-width: 860px) {
   :root {
-    --header-h: 76px;
+    --header-h: 82px;
   }
 
   .ledger-topbar__right {
@@ -1960,7 +1989,7 @@ a.channel-item__value:hover {
   }
 
   .brand__official-logo {
-    height: 56px;
+    height: 66px;
   }
 
   .primary-nav {
@@ -1973,8 +2002,8 @@ a.channel-item__value:hover {
     align-items: stretch;
     gap: 1rem;
     padding: 1.25rem var(--gutter) 1.5rem;
-    background: var(--panel-solid);
-    border-bottom: 1px solid var(--line-strong);
+    background-color: #f2f9f5;
+    border-bottom: 2px solid var(--accent);
     box-shadow: var(--shadow-panel);
   }
 
@@ -1992,7 +2021,8 @@ a.channel-item__value:hover {
     display: block;
     padding: 0.8rem 0.25rem;
     font-size: var(--fs-body);
-    border-bottom: 1px solid var(--line-soft);
+    color: #0b2d1c;
+    border-bottom: 1px solid rgba(13, 74, 40, 0.16);
   }
 
   .primary-nav__link::after {
