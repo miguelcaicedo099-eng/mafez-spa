@@ -1,7 +1,8 @@
-﻿const http = require('http');
+const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const diagnosticoHandler = require('../api/diagnostico');
+const healthHandler = require('../api/health');
 
 const PORT = process.env.PORT || 4173;
 const ROOT = path.resolve(__dirname, '..');
@@ -21,6 +22,11 @@ const MIME_TYPES = {
 
 const server = http.createServer((req, res) => {
   const safePath = decodeURIComponent(req.url.split('?')[0]);
+
+  if (safePath === '/api/health') {
+    healthHandler(req, res);
+    return;
+  }
 
   if (safePath === '/api/diagnostico') {
     let rawBody = '';
