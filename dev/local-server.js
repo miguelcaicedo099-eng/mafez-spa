@@ -1,10 +1,10 @@
-const http = require('http');
+﻿const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const diagnosticoHandler = require('./api/diagnostico');
+const diagnosticoHandler = require('../api/diagnostico');
 
 const PORT = process.env.PORT || 4173;
-const ROOT = __dirname;
+const ROOT = path.resolve(__dirname, '..');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -61,3 +61,4 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, () => {
   console.log(`Mafez SpA servidor local activo en http://localhost:${PORT}`);
 });
+

@@ -1,11 +1,10 @@
 {
   "name": "mafez-spa-web",
   "version": "1.0.0",
-  "description": "Sitio web corporativo de Mafez SpA — Asesoría Financiera, Contable y Tributaria",
-  "main": "server.js",
+  "description": "Sitio web corporativo de Mafez SpA — Asesorías Financieras Contables",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "start": "node dev/local-server.js",
+    "dev": "node dev/local-server.js"
   },
   "private": true
 }
